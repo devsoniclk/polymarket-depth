@@ -19,7 +19,7 @@
 ### Installation
 
 ```bash
-pip install polymarket-depth
+pip install "git+https://github.com/devsoniclk/polymarket-depth.git"
 ```
 
 ---
