@@ -33,7 +33,6 @@ polymarket-depth --demo
 The demo uses a built-in sample book, not live market data.
 
 ```
-
 ┌────────────────────────────────────────────────────────┐
 │ MARKET: US Fed Interest Rate Cut: March                │
 ├──────────────────────────┬─────────────────────────────┤
@@ -46,7 +45,6 @@ The demo uses a built-in sample book, not live market data.
 ├──────────────────────────┴─────────────────────────────┤
 │ Spread: 1.0¢ | Implied Prob: 64.5%                     │
 └────────────────────────────────────────────────────────┘
-
 ```
 
 ---
