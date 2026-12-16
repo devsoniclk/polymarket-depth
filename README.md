@@ -4,13 +4,13 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-green.svg)](https://python.org)
 
-> **Real-time L2/L3 orderbook depth reconstructor and cross-outcome probability arbitrage scanner for Polymarket CLOB.**
+> **L2 orderbook depth model and cross-outcome probability arbitrage scanner for Polymarket CLOB.**
 
 ---
 
 ### Key Capabilities
 
-- **Real-Time CLOB Depth Reconstruction**: Rebuilds bids, asks, and market depth from Polymarket WebSocket streams.
+- **CLOB Depth Model**: Keeps bid and ask levels per outcome token and reports best bid, best ask, spread and implied probability. You feed it price level updates; a live Polymarket WebSocket client is not included yet.
 - **Dutch-Book Arbitrage Scanner**: Detects pricing inefficiencies where $\sum P(\text{outcomes}) < 1.00$, allowing risk-free synthetic baskets.
 - **Terminal Orderbook Visualizer**: Zero-dependency, lightweight ASCII visualizer for low-latency terminal monitoring.
 
@@ -29,6 +29,8 @@ pip install "git+https://github.com/devsoniclk/polymarket-depth.git"
 ```bash
 polymarket-depth --demo
 ```
+
+The demo uses a built-in sample book, not live market data.
 
 ```
 ┌────────────────────────────────────────────────────────┐
