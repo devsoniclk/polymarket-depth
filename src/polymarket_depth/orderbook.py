@@ -1,6 +1,6 @@
 import json
 import time
-from typing import List, Dict, Any, Tuple
+from typing import List, Dict, Any, Optional, Tuple
 
 class OrderBookSide:
     def __init__(self, is_bids: bool = True):
@@ -33,12 +33,27 @@ class MarketDepth:
         top = self.asks.get_top(1)
         return top[0][0] if top else 1.0
 
-    def spread(self) -> float:
+    def spread(self) -> Optional[float]:
+        """Best ask minus best bid, or None when either side of the book is empty."""
+        if not self.bids.levels or not self.asks.levels:
+            return None
         return max(0.0, self.best_ask() - self.best_bid())
 
-    def implied_probability(self) -> float:
-        bb, ba = self.best_bid(), self.best_ask()
-        return (bb + ba) / 2.0 if (bb and ba) else bb or ba
+    def implied_probability(self) -> Optional[float]:
+        """Mid price when both sides have orders, the one quoted side when only
+        one does, and None for an empty book.
+
+        best_bid() and best_ask() fall back to 0.0 and 1.0 for an empty side;
+        those are placeholders, not prices, so they are not averaged in.
+        """
+        has_bids, has_asks = bool(self.bids.levels), bool(self.asks.levels)
+        if has_bids and has_asks:
+            return (self.best_bid() + self.best_ask()) / 2.0
+        if has_bids:
+            return self.best_bid()
+        if has_asks:
+            return self.best_ask()
+        return None
 
 class ArbitrageScanner:
     """Scans complementary prediction outcomes for Dutch-Book mispricing."""
@@ -78,8 +93,10 @@ def render_ascii_book(book: MarketDepth, depth: int = 6) -> str:
         lines.append(f"│ {b_str:<24} │ {a_str:<27} │")
 
     lines.append(f"├──────────────────────────┴─────────────────────────────┤")
-    spread_cents = book.spread() * 100
-    prob = book.implied_probability() * 100
-    lines.append(f"│ Spread: {spread_cents:.1f}¢ | Implied Prob: {prob:.1f}%                     │")
+    spread = book.spread()
+    prob = book.implied_probability()
+    spread_text = f"{spread * 100:.1f}¢" if spread is not None else "n/a"
+    prob_text = f"{prob * 100:.1f}%" if prob is not None else "n/a"
+    lines.append(f"│ {'Spread: ' + spread_text + ' | Implied Prob: ' + prob_text:<54} │")
     lines.append(f"└────────────────────────────────────────────────────────┘")
     return "\n".join(lines)
